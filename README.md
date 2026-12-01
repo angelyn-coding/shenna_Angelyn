@@ -1,39 +1,122 @@
-# Treasure Hunt Island
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b66">
+  <meta name="description" content="A child-friendly 50-level treasure hunt learning game about data structures and algorithms.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">image/svg+xml">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>Treasure Hunt Island</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Treasure Hunt Island home"><span class="brand-icon">🧭</span><span>Treasure Hunt <b>Island</b></span></a>
+    <div class="top-stats"><span>🪙 <b id="coinCount">0</b></span><span>❤️ <b id="lifeCount">3</b></span><button id="installAppBtn" class="quiet-btn install-app-btn" hidden>Install App</button></div>
+  </header>
 
-A child-friendly 50-level browser game about Data Structures and Algorithms.
+  <main>
+    <section id="welcomeScreen" class="screen welcome-screen">
+      <div class="welcome-art">
+        <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+        <div class="sea"></div><div class="island"></div><div class="palm palm-one">🌴</div><div class="palm palm-two">🌴</div>
+        <div class="welcome-chest">🧰</div><div class="explorer">🧑‍🌾</div>
+        <span class="float-coin coin-a">🪙</span><span class="float-coin coin-b">✨</span>
+      </div>
+      <div class="welcome-copy">
+        <p class="eyebrow">A 50-LEVEL LEARNING ADVENTURE</p>
+        <h1>Treasure Hunt <span>Island</span></h1>
+        <p class="story">Welcome, brave Explorer! Sail through five magical islands, solve clever challenges, collect knowledge coins, and unlock the Grand Treasure Chest.</p>
+        <form id="startForm" class="name-form">
+          <label for="playerName">What should we call you, Explorer?</label>
+          <input id="playerName" maxlength="18" placeholder="Enter your name" autocomplete="given-name" required>
+          <button class="primary-btn" type="submit">Start the Adventure <span>→</span></button>
+        </form>
+        <p class="small-note">Friendly challenges • Helpful hints • Save your progress</p>
+      </div>
+    </section>
 
-## Files
-- `index.html` — game screens and page structure
-- `style.css` — responsive design and island visuals
-- `script.js` — questions, hints, scoring, level progression, and saved progress
+    <section id="mapScreen" class="screen map-screen hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">ARCHIPELAGO OF KNOWLEDGE</p><h2>Choose your next adventure, <span id="mapPlayer">Explorer</span>!</h2></div>
+        <div class="map-actions"><button id="newPlayerBtn" class="quiet-btn">＋ New Player</button><button id="resetBtn" class="quiet-btn" title="Reset saved progress">↻ Reset</button></div>
+      </div>
+      <div class="map-wrap">
+        <div class="map-ocean"></div>
+        <svg class="route" viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M90 350 C160 230 210 190 300 210 S420 370 500 300 S650 100 720 155 S850 340 920 230" />
+        </svg>
+        <div id="islandGrid" class="island-grid"></div>
+        <div class="map-legend"><span>🔒 Locked</span><span>🟡 Available</span><span>✨ Completed</span></div>
+      </div>
+      <div class="level-panel">
+        <div><p class="eyebrow">YOUR JOURNEY</p><h3 id="progressTitle">Ready to explore?</h3><p id="progressText">Complete each challenge to unlock the next level.</p></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+      </div>
+      <section class="records-grid">
+        <article class="records-card">
+          <div class="records-heading"><div><p class="eyebrow">YOUR ADVENTURE LOG</p><h3>Game History</h3></div><span>📜</span></div>
+          <p class="records-subtitle">Your latest completed challenges and rewards.</p>
+          <div id="historyList" class="history-list"><p class="empty-record">Your completed levels will appear here.</p></div>
+        </article>
+        <article class="records-card">
+          <div class="records-heading"><div><p class="eyebrow">LOCAL LEADERBOARD</p><h3>Player Ranking</h3></div><span>🏅</span></div>
+          <p class="records-subtitle">Ranked by completed levels, then knowledge coins. Saved in this browser.</p>
+          <div id="playerRank" class="player-rank">Your rank will appear after you start playing.</div>
+          <ol id="leaderboardList" class="leaderboard-list"><li class="empty-record">Play to join the leaderboard.</li></ol>
+        </article>
+      </section>
+    </section>
 
-## Run the game
-1. Extract the ZIP file.
-2. Open the `Treasure_Hunt_Island` folder in Visual Studio Code.
-3. Open `index.html` in a browser. You can use the VS Code Live Server extension, or double-click `index.html`.
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-top">
+        <button id="backToMap" class="quiet-btn">← Map</button>
+        <div class="level-meta"><span id="islandLabel">Beginner Island</span><b id="levelLabel">LEVEL 1 / 50</b></div>
+        <div class="game-stats"><span>🪙 <b id="gameCoins">0</b></span><span>❤️ <b id="gameLives">3</b></span></div>
+      </div>
+      <div class="game-layout">
+        <aside class="adventure-side">
+          <div class="scene-card" id="sceneCard">
+            <div class="scene-sun"></div><div class="scene-land"></div><div class="scene-palm">🌴</div>
+            <div class="scene-explorer">🧑‍🌾</div><div class="scene-treasure">🧰</div><div class="scene-sparkle">✨</div>
+          </div>
+          <div class="island-info"><span id="islandEmoji">🏝️</span><div><h3 id="islandName">Beginner Island</h3><p id="islandFocus">Ordering, counting & patterns</p></div></div>
+          <div class="level-progress"><div><span>Level progress</span><b id="levelProgressText">1 of 10</b></div><div class="mini-track"><div id="levelProgressFill"></div></div></div>
+        </aside>
+        <article class="challenge-card">
+          <div class="challenge-heading"><span class="question-badge">🧠 Challenge</span><span id="difficultyTag" class="difficulty-tag">Beginner</span></div>
+          <h2 id="questionText">Loading your challenge…</h2>
+          <p id="questionExtra" class="question-extra"></p>
+          <div id="answerOptions" class="answer-options"></div>
+          <div class="hint-box"><span>💡</span><div><b>Helpful hint</b><p id="hintText"></p></div></div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <div class="challenge-actions"><button id="hintBtn" class="quiet-btn">Show hint</button><button id="submitAnswer" class="primary-btn" disabled>Check Answer</button></div>
+        </article>
+      </div>
+    </section>
 
-## How to play
-1. Enter your explorer name.
-2. Select an unlocked island and start its next available level.
-3. Choose an answer and select **Check Answer**.
-4. A correct answer awards 10 knowledge coins and unlocks the next level. Clear all 10 levels on an island to move onward.
-5. Use **Show hint** whenever you want a clue.
+    <section id="completeScreen" class="screen complete-screen hidden">
+      <div class="celebration">🎉</div><p class="eyebrow">ISLAND CLEARED!</p><h2 id="completeTitle">Amazing work, Explorer!</h2>
+      <p id="completeText">You completed this island.</p><div class="reward-chest">🏆</div>
+      <div class="complete-stats"><span>🪙 <b id="completeCoins">0</b> coins collected</span><span>✨ <b id="completeLevels">10</b> levels complete</span></div>
+      <button id="continueBtn" class="primary-btn">Continue Adventure →</button>
+      <button id="completeMapBtn" class="quiet-btn">Back to Island Map</button>
+    </section>
 
-Your progress is saved in your browser using local storage. Use **New Player** on the island map to start a fresh adventure under another name; previous player scores remain on the local leaderboard. Use **Reset** to clear the saved adventure and leaderboard.
-
-## Notes
-- The game contains 50 unique questions and a hint for every question.
-- The game does not show an answer key or solution list.
-- The artwork is created with CSS and emoji so the project runs without an asset folder or external game engine.
-- Internet is only needed to load the optional Nunito font; the game itself runs locally.
-
-
-## Install on a phone (PWA)
-This folder now includes Progressive Web App (PWA) support. It can be installed from a supported browser after the game is hosted on an **HTTPS** website. It is not automatically published to Google Play.
-
-1. Open the folder in Visual Studio Code.
-2. For local testing, run it through a local web server (for example, VS Code Live Server). Service workers work on `localhost` or HTTPS, not by opening the HTML file directly.
-3. To install on a phone, upload the folder to an HTTPS web host, then open its game link in Chrome (Android) or a supported browser. Use the browser menu's **Install app** or **Add to Home screen** option.
-4. The game can then launch from the phone's home screen and cache its files for offline play after the first successful load.
-
-The in-game **Install App** button appears when the browser offers the install prompt. On browsers that do not expose that prompt, use the browser menu. This PWA is separate from Google Play publishing; Play Store distribution requires an Android package and Play Console submission.
+    <section id="victoryScreen" class="screen victory-screen hidden">
+      <div class="victory-sky"><span>✨</span><span>🌟</span><span>✨</span></div>
+      <p class="eyebrow">THE GRAND TREASURE IS YOURS</p><h1>Legendary Explorer!</h1>
+      <p>You sailed across all five islands and completed all 50 challenges. Your curiosity and clever thinking unlocked the Grand Treasure Chest!</p>
+      <div class="grand-chest">🧰💎🪙</div><div class="complete-stats"><span>🪙 <b id="finalCoins">0</b> knowledge coins</span><span>🏝️ 5 islands explored</span></div>
+      <button id="playAgainBtn" class="primary-btn">Sail Again ↻</button>
+    </section>
+  </main>
+  <footer>Made for curious explorers • Learn, play, and keep going!</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
