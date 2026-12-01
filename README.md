@@ -1,4 +1,3 @@
-# shenna_Angelyn
 # Treasure Hunt Island
 
 A child-friendly 50-level browser game about Data Structures and Algorithms.
